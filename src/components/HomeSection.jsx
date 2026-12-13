@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import mainImg from '../assets/hero.jpg';
 import siteConfig from '../site.config';
+import { asset } from '../imageAssets';
 
 const HomeSection = () => {
   // FIX 1: Safe window access — prevents crash during pre-render/SSR/bot crawl
@@ -28,7 +29,7 @@ const HomeSection = () => {
     }
   };
 
-  const galleryItems = siteConfig.services.map((sv) => require(`../assets/${sv.image}`));
+  const galleryItems = siteConfig.services.map((sv) => asset(sv.image));
 
   const styles = {
     section: {

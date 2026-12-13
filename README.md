@@ -22,12 +22,12 @@ Lumen & Lens is a fictional studio. The demo images are generated placeholders a
    - `src/assets/studio.jpg` — about section
    - `src/assets/logo.png` — logo
    - `public/gallery/<folder>/1.jpg, 2.jpg, …` — gallery albums; set each album's `folder` and `count` in the settings
-4. **Contact form** — create a free key at web3forms.com and add it to a `.env` file (or the hosting dashboard) as `REACT_APP_WEB3FORMS_KEY=your-key`. Without a key the form runs as a demo.
+4. **Contact form** — create a free key at web3forms.com and add it to a `.env` file (or the hosting dashboard) as `VITE_WEB3FORMS_KEY=your-key`. Without a key the form runs as a demo.
 5. **Publish** — push to GitHub and import the repository on Vercel.
 
 ## Run it locally
 
 ```
 npm install
-npm start
+npm run dev
 ```

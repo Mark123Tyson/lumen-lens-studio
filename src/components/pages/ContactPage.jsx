@@ -3,8 +3,8 @@ import { FaInstagram, FaWhatsapp, FaFacebook, FaTiktok, FaYoutube, FaCheckCircle
 import siteConfig from '../../site.config';
 
 const { contact } = siteConfig;
-// Optional: a Web3Forms access key in a .env file (REACT_APP_WEB3FORMS_KEY) makes the form send real email.
-const FORM_KEY = process.env.REACT_APP_WEB3FORMS_KEY;
+// Optional: a Web3Forms access key in a .env file (VITE_WEB3FORMS_KEY) makes the form send real email.
+const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -36,7 +36,7 @@ const ContactPage = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // With REACT_APP_WEB3FORMS_KEY set, messages are emailed; without it the form runs as a demo.
+  // With VITE_WEB3FORMS_KEY set, messages are emailed; without it the form runs as a demo.
   const onSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);

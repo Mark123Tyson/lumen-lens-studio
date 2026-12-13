@@ -1,10 +1,7 @@
-// src/index.js (updated for React Router)
-
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 import siteConfig, { themes } from './site.config';
 
 // Apply the chosen colour theme and page title from site.config.js
@@ -26,5 +23,3 @@ root.render(
     </BrowserRouter>
   </React.StrictMode>
 );
-
-reportWebVitals();

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import siteConfig from '../site.config';
+import { asset } from '../imageAssets';
 
-const products = siteConfig.services.map((sv) => ({ ...sv, img: require(`../assets/${sv.image}`) }));
+const products = siteConfig.services.map((sv) => ({ ...sv, img: asset(sv.image) }));
 
 const ProductsSection = () => {
   const [hovered, setHovered] = useState(null);
