@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { FaInstagram, FaWhatsapp, FaFacebook, FaSnapchatGhost, FaTiktok, FaYoutube, FaCheckCircle } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp, FaFacebook, FaTiktok, FaYoutube, FaCheckCircle, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import siteConfig from '../../site.config';
+
+const { contact } = siteConfig;
+// Optional: a Web3Forms access key in a .env file (REACT_APP_WEB3FORMS_KEY) makes the form send real email.
+const FORM_KEY = process.env.REACT_APP_WEB3FORMS_KEY;
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -20,38 +25,49 @@ const ContactPage = () => {
   const isMedium = windowWidth >= 768 && windowWidth < 1100;
 
   const socialPlatforms = [
-    { Icon: FaInstagram, color: '#E1306C', url: 'https://instagram.com' },
-    { Icon: FaWhatsapp, color: '#25D366', url: 'https://www.whatsapp.com' },
-    { Icon: FaFacebook, color: '#1877F2', url: 'https://facebook.com' },
-    { Icon: FaSnapchatGhost, color: '#FFFC00', url: 'https://snapchat.com' },
-    { Icon: FaTiktok, color: '#FFFFFF', url: 'https://tiktok.com' }, 
-    { Icon: FaYoutube, color: '#FF0000', url: 'https://youtube.com' }
-  ];
+    contact.socials.instagram && { Icon: FaInstagram, color: '#E1306C', url: contact.socials.instagram },
+    contact.whatsapp && { Icon: FaWhatsapp, color: '#25D366', url: `https://wa.me/${contact.whatsapp}` },
+    contact.socials.facebook && { Icon: FaFacebook, color: '#1877F2', url: contact.socials.facebook },
+    contact.socials.tiktok && { Icon: FaTiktok, color: '#FFFFFF', url: contact.socials.tiktok },
+    contact.socials.youtube && { Icon: FaYoutube, color: '#FF0000', url: contact.socials.youtube },
+  ].filter(Boolean);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Demo form: nothing is sent anywhere. Connect a form service of your own to make it live.
-  const onSubmit = (event) => {
+  // With REACT_APP_WEB3FORMS_KEY set, messages are emailed; without it the form runs as a demo.
+  const onSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      if (FORM_KEY) {
+        const body = new FormData(event.target);
+        body.append('access_key', FORM_KEY);
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+      } else {
+        await new Promise((r) => setTimeout(r, 600));
+      }
       setShowPopup(true);
       setFormData({ name: '', email: '', message: '' });
+    } catch (err) {
+      alert('The message could not be sent. Please try WhatsApp or email instead.');
+    } finally {
       setIsSubmitting(false);
-    }, 600);
+    }
   };
 
   const styles = {
     wrapper: {
-      backgroundColor: '#050811',
+      backgroundColor: 'var(--bg)',
       minHeight: 'auto',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       padding: isSmall ? '100px 15px 50px 15px' : isMedium ? '80px 20px 60px 20px' : '60px 20px 100px 20px', 
-      backgroundImage: `radial-gradient(circle, rgba(212, 175, 55, 0.03) 0.5px, transparent 0.5px)`,
+      backgroundImage: `radial-gradient(circle, rgba(var(--accent-rgb), 0.03) 0.5px, transparent 0.5px)`,
       backgroundSize: '40px 40px',
       margin: 0,
       position: 'relative',
@@ -84,7 +100,7 @@ const ContactPage = () => {
     },
     label: {
       fontFamily: "'Syncopate', sans-serif",
-      color: '#d4af37',
+      color: 'var(--accent)',
       textTransform: 'uppercase',
       letterSpacing: '5px',
       fontSize: '12px',
@@ -122,7 +138,7 @@ const ContactPage = () => {
     input: (isFocused) => ({
       width: '100%',
       backgroundColor: '#02040a',
-      border: isFocused ? '1px solid #d4af37' : '1px solid rgba(255,255,255,0.1)',
+      border: isFocused ? '1px solid var(--accent)' : '1px solid rgba(255,255,255,0.1)',
       padding: '18px 22px',
       marginBottom: '18px',
       color: 'white',
@@ -143,7 +159,7 @@ const ContactPage = () => {
     modalOverlay: {
       position: 'fixed',
       top: 0, left: 0, right: 0, bottom: 0,
-      backgroundColor: 'rgba(5, 8, 17, 0.95)',
+      backgroundColor: 'rgba(var(--bg-rgb), 0.95)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -151,10 +167,10 @@ const ContactPage = () => {
       backdropFilter: 'blur(10px)'
     },
     modalContent: {
-      backgroundColor: '#0a0e1a',
+      backgroundColor: 'var(--surface)',
       padding: '50px 40px',
       borderRadius: '24px',
-      border: '1px solid #d4af37',
+      border: '1px solid var(--accent)',
       textAlign: 'center',
       maxWidth: '400px',
       width: '90%',
@@ -168,15 +184,15 @@ const ContactPage = () => {
       {showPopup && (
         <div style={styles.modalOverlay}>
           <div style={styles.modalContent}>
-            <FaCheckCircle style={{ fontSize: '60px', color: '#d4af37', marginBottom: '20px' }} />
+            <FaCheckCircle style={{ fontSize: '60px', color: 'var(--accent)', marginBottom: '20px' }} />
             <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '36px', color: '#fff', letterSpacing: '2px', marginBottom: '10px' }}>SUCCESS!</h2>
             <p style={{ color: '#94a3b8', fontSize: '15px', marginBottom: '30px', lineHeight: '1.6' }}>
-              This is a demo form, so no message was sent. Thanks for trying it!
+              {FORM_KEY ? 'Thank you. Your message has been sent and we will reply shortly.' : 'This is a demo form, so no message was sent. Thanks for trying it!'}
             </p>
             <button 
               onClick={() => setShowPopup(false)}
               style={{
-                backgroundColor: '#d4af37', color: '#0a0e12', padding: '12px 30px', borderRadius: '8px', 
+                backgroundColor: 'var(--accent)', color: 'var(--surface)', padding: '12px 30px', borderRadius: '8px', 
                 border: 'none', fontFamily: "'Syncopate', sans-serif", fontWeight: '700', fontSize: '10px', 
                 letterSpacing: '2px', cursor: 'pointer'
               }}
@@ -191,9 +207,11 @@ const ContactPage = () => {
         <div style={styles.container}>
           <div style={styles.infoSide}>
             <span style={styles.label}>Connect With Us</span>
-            <h2 style={styles.heading}>Your Vision <br/><span style={{color: '#d4af37'}}>Realized</span></h2>
-            <p style={styles.description}>
-              Tell us about your idea, your day or your story. We'd love to help you capture it.
+            <h2 style={styles.heading}>{contact.heading[0]} {contact.heading[1]} <br/><span style={{color: 'var(--accent)'}}>{contact.heading[2]}</span></h2>
+            <p style={styles.description}>{contact.intro}</p>
+            <p style={{ ...styles.description, display: 'flex', flexDirection: 'column', gap: '8px', alignItems: (isSmall || isMedium) ? 'center' : 'flex-start' }}>
+              <a href={`mailto:${contact.email}`} style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '10px' }}><FaEnvelope style={{ color: 'var(--accent)' }} /> {contact.email}</a>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><FaMapMarkerAlt style={{ color: 'var(--accent)' }} /> {contact.location}</span>
             </p>
             
             <div style={{ display: 'flex', gap: '30px', justifyContent: (isSmall || isMedium) ? 'center' : 'flex-start' }}>
@@ -236,8 +254,8 @@ const ContactPage = () => {
                 onMouseEnter={() => setBtnHovered(true)} onMouseLeave={() => setBtnHovered(false)}
                 style={{
                   width: '100%', padding: '20px',
-                  backgroundColor: isSubmitting ? '#1e293b' : (btnHovered ? '#fff' : '#d4af37'),
-                  color: '#0a0e12', border: 'none', 
+                  backgroundColor: isSubmitting ? '#1e293b' : (btnHovered ? '#fff' : 'var(--accent)'),
+                  color: 'var(--surface)', border: 'none', 
                   fontFamily: "'Syncopate', sans-serif",
                   fontWeight: '700',
                   textTransform: 'uppercase', 

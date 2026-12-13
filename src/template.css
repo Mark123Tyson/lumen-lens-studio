@@ -1,0 +1,40 @@
+/* Shared styles for the template sections (packages, reviews, FAQ, WhatsApp) */
+.ll-section { background: var(--bg); color: #e2e8f0; padding: 90px 20px; text-align: center; font-family: 'Inter', sans-serif; }
+.ll-heading { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 52px; letter-spacing: 6px; color: #fff; margin: 0 0 8px; text-transform: uppercase; }
+.ll-heading-sm { font-size: 40px; margin-top: 80px; }
+.ll-line { width: 60px; height: 3px; background: var(--accent); margin: 0 auto 36px; }
+.ll-note { color: #94a3b8; font-size: 14px; margin: 24px auto 0; max-width: 620px; }
+.ll-packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+.ll-package { position: relative; background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 36px 28px 30px; display: flex; flex-direction: column; text-align: left; }
+.ll-package.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 50px rgba(var(--accent-rgb), 0.12); }
+.ll-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+.ll-package h3 { font-family: 'Syncopate', sans-serif; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+.ll-price { font-size: 34px; font-weight: 700; color: #fff; margin: 0 0 20px; line-height: 1.2; }
+.ll-currency { font-size: 15px; color: #94a3b8; font-weight: 600; }
+.ll-unit { display: block; font-size: 13px; color: #94a3b8; font-weight: 500; margin-top: 4px; }
+.ll-package ul { list-style: none; padding: 0; margin: 0 0 28px; flex: 1; }
+.ll-package li { padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(255,255,255,0.06); position: relative; font-size: 15px; color: #cbd5e1; }
+.ll-package li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.ll-btn { background: var(--accent); color: var(--bg); border: 0; border-radius: 10px; padding: 15px; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; min-height: 48px; transition: transform .2s, background .2s; }
+.ll-package:not(.featured) .ll-btn { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.ll-btn:hover { transform: translateY(-2px); }
+.ll-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; max-width: 1100px; margin: 28px auto 0; }
+.ll-quote { margin: 0; background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; text-align: left; }
+.ll-quote blockquote { margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: #e2e8f0; font-style: italic; }
+.ll-quote figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.ll-quote figcaption strong { color: var(--accent); }
+.ll-quote figcaption span { color: #94a3b8; }
+.ll-faq { max-width: 760px; margin: 0 auto; text-align: left; }
+.ll-faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+.ll-faq-item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: 0; color: #fff; font: inherit; font-size: 17px; font-weight: 600; padding: 20px 4px; cursor: pointer; text-align: left; min-height: 48px; }
+.ll-faq-icon { color: var(--accent); font-size: 24px; line-height: 1; }
+.ll-faq-item p { margin: 0 4px 20px; color: #cbd5e1; line-height: 1.7; font-size: 16px; }
+.ll-wa { position: fixed; right: 18px; bottom: 18px; z-index: 2000; display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; padding: 14px 20px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+.ll-wa svg { font-size: 24px; }
+@media (max-width: 600px) {
+  .ll-section { padding: 70px 16px; }
+  .ll-heading { font-size: 40px; letter-spacing: 4px; }
+  .ll-wa span { display: none; }
+  .ll-wa { padding: 16px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

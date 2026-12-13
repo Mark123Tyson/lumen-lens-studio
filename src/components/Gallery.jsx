@@ -1,4 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+import siteConfig from '../site.config';
+
+const viewerBtn = {
+  position: 'absolute', width: '48px', height: '48px', borderRadius: '50%',
+  border: '1px solid rgba(255,255,255,0.25)', background: 'rgba(0,0,0,0.5)', color: '#fff',
+  fontSize: '28px', lineHeight: 1, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+};
 
 const ProofGallery = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -12,16 +20,33 @@ const ProofGallery = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const categories = ['Portraits', 'Events', 'Documentary', 'Abstract', 'Videography', 'Post-Production'];
+  const categories = siteConfig.gallery.map((g) => g.name);
   const isSmallOrMedium = windowWidth < 1100;
 
-  const imageLinks = Array.from({ length: 36 }, (_, i) => `/gallery/g${String(i + 1).padStart(2, '0')}.jpg`);
 
-  const serviceAlbums = categories.map((cat, index) => ({
-    category: cat,
-    title: `${cat} Portfolio`,
-    images: imageLinks.slice(index * 6, (index * 6) + 6)
+  // Albums come from site.config.js: public/gallery/<folder>/1.jpg, 2.jpg, …
+  const serviceAlbums = siteConfig.gallery.map((g) => ({
+    category: g.name,
+    title: `${g.name} Portfolio`,
+    images: Array.from({ length: g.count }, (_, i) => `/gallery/${g.folder}/${i + 1}.jpg`),
   }));
+
+  // Full-screen viewer
+  const [viewer, setViewer] = useState(null); // { images, index }
+  const closeViewer = useCallback(() => setViewer(null), []);
+  const step = useCallback((d) => setViewer((v) => v && ({ ...v, index: (v.index + d + v.images.length) % v.images.length })), []);
+  useEffect(() => {
+    if (!viewer) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeViewer();
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [viewer, closeViewer, step]);
+  const touchX = useRef(null);
 
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
@@ -36,7 +61,7 @@ const ProofGallery = () => {
     <div style={{...styles.filterMenu, marginBottom: isFooter ? '10px' : '12px'}}>
       <button 
         onClick={() => handleCategoryChange('All')}
-        style={{...styles.filterBtn, color: activeCategory === 'All' ? '#d4af37' : '#fff', borderColor: activeCategory === 'All' ? '#d4af37' : 'rgba(255,255,255,0.2)'}}
+        style={{...styles.filterBtn, color: activeCategory === 'All' ? 'var(--accent)' : '#fff', borderColor: activeCategory === 'All' ? 'var(--accent)' : 'rgba(255,255,255,0.2)'}}
       >
         All Services
       </button>
@@ -46,10 +71,10 @@ const ProofGallery = () => {
           onClick={() => handleCategoryChange(cat)}
           style={{
             ...styles.filterBtn,
-            color: activeCategory === cat ? '#d4af37' : 'rgba(255,255,255,0.6)',
-            borderColor: activeCategory === cat ? '#d4af37' : 'rgba(255,255,255,0.1)',
+            color: activeCategory === cat ? 'var(--accent)' : 'rgba(255,255,255,0.6)',
+            borderColor: activeCategory === cat ? 'var(--accent)' : 'rgba(255,255,255,0.1)',
           }}
-          onMouseEnter={(e) => { e.target.style.borderColor = '#d4af37'; e.target.style.color = '#fff'; }}
+          onMouseEnter={(e) => { e.target.style.borderColor = 'var(--accent)'; e.target.style.color = '#fff'; }}
           onMouseLeave={(e) => { 
             if(activeCategory !== cat) {
                e.target.style.borderColor = 'rgba(255,255,255,0.1)';
@@ -65,7 +90,7 @@ const ProofGallery = () => {
 
   const styles = {
     section: { 
-      backgroundColor: '#050811', 
+      backgroundColor: 'var(--bg)', 
       padding: isSmallOrMedium ? '100px 5% 50px 5%' : '140px 5% 80px 5%', 
       textAlign: 'center', 
       color: 'white',
@@ -82,13 +107,13 @@ const ProofGallery = () => {
         width: '90%',
         maxWidth: '1400px',
         height: '200px',
-        borderLeft: '1px solid rgba(212, 175, 55, 0.3)',
-        borderRight: '1px solid rgba(212, 175, 55, 0.3)',
+        borderLeft: '1px solid rgba(var(--accent-rgb), 0.3)',
+        borderRight: '1px solid rgba(var(--accent-rgb), 0.3)',
         zIndex: -1,
         pointerEvents: 'none'
     },
-    cornerTL: { position: 'absolute', top: 0, left: 0, width: '20px', height: '20px', borderTop: '2px solid #d4af37', borderLeft: '2px solid #d4af37' },
-    cornerTR: { position: 'absolute', top: 0, right: 0, width: '20px', height: '20px', borderTop: '2px solid #d4af37', borderRight: '2px solid #d4af37' },
+    cornerTL: { position: 'absolute', top: 0, left: 0, width: '20px', height: '20px', borderTop: '2px solid var(--accent)', borderLeft: '2px solid var(--accent)' },
+    cornerTR: { position: 'absolute', top: 0, right: 0, width: '20px', height: '20px', borderTop: '2px solid var(--accent)', borderRight: '2px solid var(--accent)' },
     
     heading: { 
       fontFamily: "'Bebas Neue', sans-serif",
@@ -100,7 +125,7 @@ const ProofGallery = () => {
       fontWeight: '400', 
       color: '#fff'
     },
-    line: { width: '60px', height: '3px', backgroundColor: '#d4af37', margin: '0 auto 25px auto' },
+    line: { width: '60px', height: '3px', backgroundColor: 'var(--accent)', margin: '0 auto 25px auto' },
     filterMenu: { display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '10px' },
     filterBtn: { 
       fontFamily: "'Syncopate', sans-serif",
@@ -119,7 +144,7 @@ const ProofGallery = () => {
       fontFamily: "'Syncopate', sans-serif",
       textTransform: 'uppercase', 
       fontSize: '11px', 
-      color: '#d4af37', 
+      color: 'var(--accent)', 
       marginBottom: '35px', 
       letterSpacing: '4px', 
       opacity: 0.8, 
@@ -129,7 +154,7 @@ const ProofGallery = () => {
       fontFamily: "'Syncopate', sans-serif",
       textTransform: 'uppercase', 
       fontSize: '11px', 
-      color: '#d4af37', 
+      color: 'var(--accent)', 
       marginBottom: '15px', 
       letterSpacing: '4px', 
       opacity: 0.8 
@@ -148,7 +173,7 @@ const ProofGallery = () => {
       overflow: 'hidden', 
       borderRadius: '15px', 
       border: '1px solid rgba(255,255,255,0.08)', 
-      backgroundColor: '#0a0e1a',
+      backgroundColor: 'var(--surface)',
       transition: 'all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1)'
     },
     overlay: { 
@@ -161,7 +186,7 @@ const ProofGallery = () => {
     },
     tag: { 
       fontFamily: "'Syncopate', sans-serif",
-      color: '#d4af37', 
+      color: 'var(--accent)', 
       fontSize: '10px', 
       fontWeight: '700', 
       textTransform: 'uppercase', 
@@ -180,11 +205,11 @@ const ProofGallery = () => {
     portalContainer: { position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', pointerEvents: 'none' },
     circleFrame: { 
       width: '160px', height: '160px', borderRadius: '50%', 
-      border: '3px solid #d4af37', overflow: 'hidden', 
-      boxShadow: '0 0 35px rgba(0,0,0,0.9)', zIndex: 5, backgroundColor: '#050811'
+      border: '3px solid var(--accent)', overflow: 'hidden', 
+      boxShadow: '0 0 35px rgba(0,0,0,0.9)', zIndex: 5, backgroundColor: 'var(--bg)'
     },
     roundImg: { width: '100%', height: '100%', objectFit: 'cover' },
-    singleImgWrapper: { height: '350px', borderRadius: '12px', overflow: 'hidden', border: '1px solid #1a1a1a', backgroundColor: '#0a0e1a' },
+    singleImgWrapper: { height: '350px', borderRadius: '12px', overflow: 'hidden', border: '1px solid #1a1a1a', backgroundColor: 'var(--surface)' },
     singleImg: { width: '100%', height: '100%', objectFit: 'cover' }
   };
 
@@ -196,7 +221,7 @@ const ProofGallery = () => {
           <div style={styles.cornerTR}></div>
           <div style={{
               position: 'absolute', bottom: '-10px', left: '50%', transform: 'translateX(-50%)',
-              fontFamily: "'Inter', sans-serif", fontSize: '9px', letterSpacing: '2px', color: 'rgba(212, 175, 55, 0.4)'
+              fontFamily: "'Inter', sans-serif", fontSize: '9px', letterSpacing: '2px', color: 'rgba(var(--accent-rgb), 0.4)'
           }}></div>
       </div>
 
@@ -214,7 +239,7 @@ const ProofGallery = () => {
               style={{
                 ...styles.card,
                 transform: hoveredCard === album.category ? 'translateY(-8px)' : 'translateY(0)',
-                borderColor: hoveredCard === album.category ? '#d4af37' : 'rgba(255,255,255,0.08)',
+                borderColor: hoveredCard === album.category ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
                 boxShadow: hoveredCard === album.category ? '0 15px 40px rgba(0,0,0,0.8)' : 'none'
               }} 
               onClick={() => handleCategoryChange(album.category)}
@@ -230,7 +255,7 @@ const ProofGallery = () => {
                   return (
                     <img 
                       key={imgIdx}
-                      src={album.images[imgIdx]} 
+                      src={album.images[imgIdx % album.images.length]} 
                       style={{
                         ...styles.baseImg, 
                         gridColumn: gridPos[gridIdx].gc, 
@@ -256,13 +281,49 @@ const ProofGallery = () => {
             </div>
           ))
         ) : (
-          imageLinks.filter((_, i) => categories[i % 6] === activeCategory).map((img, idx) => (
-            <div key={idx} style={styles.singleImgWrapper}>
-              <img src={img} alt="gallery" style={styles.singleImg} />
-            </div>
+          (serviceAlbums.find((a) => a.category === activeCategory)?.images || []).map((img, idx, all) => (
+            <button
+              key={img}
+              type="button"
+              onClick={() => setViewer({ images: all, index: idx })}
+              style={{ ...styles.singleImgWrapper, padding: 0, cursor: 'zoom-in', display: 'block', width: '100%' }}
+              aria-label={`Open photo ${idx + 1} of ${all.length}`}
+            >
+              <img src={img} alt={`${activeCategory} ${idx + 1}`} loading="lazy" style={styles.singleImg} />
+            </button>
           ))
         )}
       </div>
+
+      {viewer && createPortal(
+        <div
+          role="dialog"
+          aria-label="Photo viewer"
+          onClick={closeViewer}
+          onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+            touchX.current = null;
+          }}
+          style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.94)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          <img
+            src={viewer.images[viewer.index]}
+            alt={`${activeCategory} ${viewer.index + 1} of ${viewer.images.length}`}
+            onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: '92vw', maxHeight: '84vh', objectFit: 'contain', borderRadius: '8px', boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
+          />
+          <button type="button" aria-label="Close" onClick={closeViewer} style={{ ...viewerBtn, top: '18px', right: '18px' }}>×</button>
+          <button type="button" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} style={{ ...viewerBtn, left: '14px', top: '50%', transform: 'translateY(-50%)' }}>‹</button>
+          <button type="button" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} style={{ ...viewerBtn, right: '14px', top: '50%', transform: 'translateY(-50%)' }}>›</button>
+          <span style={{ position: 'absolute', bottom: '22px', left: '50%', transform: 'translateX(-50%)', color: '#cbd5e1', fontFamily: "'Inter', sans-serif", fontSize: '13px', letterSpacing: '2px' }}>
+            {viewer.index + 1} / {viewer.images.length}
+          </span>
+        </div>,
+        document.body
+      )}
 
       <div style={{marginTop: '50px'}}>
         <p style={styles.footerLabel}>Browse Other Services</p>

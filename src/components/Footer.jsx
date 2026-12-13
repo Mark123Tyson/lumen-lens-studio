@@ -1,3 +1,4 @@
+import siteConfig from '../site.config';
 import React from 'react';
 
 const Footer = () => {
@@ -13,10 +14,10 @@ const Footer = () => {
 
   const styles = {
     footer: {
-      backgroundColor: '#050811',
+      backgroundColor: 'var(--bg)',
       color: 'white',
       padding: '40px 5% 50px 5%', // Slightly increased padding
-      borderTop: '1px solid rgba(212, 175, 55, 0.1)',
+      borderTop: '1px solid rgba(var(--accent-rgb), 0.1)',
       width: '100%',
       boxSizing: 'border-box',
       marginTop: '-5px',
@@ -31,7 +32,7 @@ const Footer = () => {
       gap: '30px', // Increased gap
     },
     heading: {
-      color: '#d4af37',
+      color: 'var(--accent)',
       margin: 0,
       letterSpacing: '4px',
       textTransform: 'uppercase',
@@ -52,9 +53,9 @@ const Footer = () => {
     linkButton: {
       display: 'inline-block',
       backgroundColor: 'transparent',
-      color: '#d4af37',
+      color: 'var(--accent)',
       borderRadius: '6px',
-      border: '2px solid #d4af37',
+      border: '2px solid var(--accent)',
       textDecoration: 'none',
       fontWeight: '800',
       textTransform: 'uppercase',
@@ -92,7 +93,7 @@ const Footer = () => {
       display: 'inline-block'
     },
     devName: {
-      color: '#d4af37',
+      color: 'var(--accent)',
       fontWeight: 'bold',
       marginLeft: '5px',
       transition: 'all 0.3s ease',
@@ -118,14 +119,14 @@ const Footer = () => {
           }
 
           .location-link:hover {
-            color: #d4af37 !important;
+            color: var(--accent) !important;
             transform: translateY(-2px);
           }
 
           .dev-name-span:hover {
             color: #fff !important;
             opacity: 1 !important;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
           }
         `}
       </style>
@@ -137,7 +138,7 @@ const Footer = () => {
         </div>
         
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <span>📍 Kampala, Uganda</span>
+          <span>📍 {siteConfig.contact.location}</span>
         </div>
 
         <a
@@ -145,13 +146,13 @@ const Footer = () => {
           onClick={scrollToContact}
           style={{...styles.linkButton, padding: '12px 30px'}}
           onMouseEnter={(e) => {
-            e.target.style.backgroundColor = '#d4af37';
-            e.target.style.color = '#050811';
+            e.target.style.backgroundColor = 'var(--accent)';
+            e.target.style.color = 'var(--bg)';
             e.target.style.transform = 'scale(1.05)';
           }}
           onMouseLeave={(e) => {
             e.target.style.backgroundColor = 'transparent';
-            e.target.style.color = '#d4af37';
+            e.target.style.color = 'var(--accent)';
             e.target.style.transform = 'scale(1)';
           }}
         >
@@ -162,7 +163,7 @@ const Footer = () => {
       {/* Bottom Bar: Copyright & Developer */}
       <div style={styles.bottomBar}>
         <p style={styles.copyright}>
-          © {currentYear} LUMEN &amp; LENS STUDIO · A DESIGN PROJECT BY MARK TYSON
+          © {currentYear} {siteConfig.brand.name.toUpperCase()} STUDIO · {siteConfig.brand.footerCredit.toUpperCase()}
         </p>
 
         <a 

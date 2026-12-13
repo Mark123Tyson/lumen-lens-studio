@@ -51,16 +51,17 @@ const Header = () => {
     { label: 'Home', id: 'home' },
     { label: 'Services', id: 'services' },
     { label: 'Gallery', id: 'gallery' },
+    { label: 'Packages', id: 'packages' },
     { label: 'About', id: 'about' },
     { label: 'Contact', id: 'contact' },
   ];
 
   const styles = {
     header: {
-      /* CHANGE 1: Color distinction - slightly lighter navy/midnight to separate from home #050811 */
+      /* CHANGE 1: Color distinction - slightly lighter navy/midnight to separate from home var(--bg) */
       backgroundColor:
         scrolled || menuOpen
-          ? 'rgba(13, 17, 29, 0.98)' 
+          ? 'rgba(var(--surface-rgb), 0.98)' 
           : 'rgba(21, 27, 45, 0.85)',
       display: 'flex',
       justifyContent: 'space-between',
@@ -83,7 +84,7 @@ const Header = () => {
       transform: visible ? 'translateY(0)' : 'translateY(-100%)',
       opacity: visible ? 1 : 0,
       /* Added a subtle border to help the visual separation */
-      borderBottom: scrolled ? '1px solid rgba(212, 175, 55, 0.3)' : '1px solid rgba(255, 255, 255, 0.05)',
+      borderBottom: scrolled ? '1px solid rgba(var(--accent-rgb), 0.3)' : '1px solid rgba(255, 255, 255, 0.05)',
     },
 
     logo: {
@@ -106,7 +107,7 @@ const Header = () => {
     line: {
       width: '100%',
       height: '4px',
-      backgroundColor: '#d4af37',
+      backgroundColor: 'var(--accent)',
       borderRadius: '10px',
       transition: 'all 0.3s ease',
     },
@@ -121,7 +122,7 @@ const Header = () => {
       height: isDesktop ? 'auto' : '100vh',
       backgroundColor: isDesktop
         ? 'transparent'
-        : 'rgba(13, 17, 29, 0.98)',
+        : 'rgba(var(--surface-rgb), 0.98)',
       gap: isDesktop ? '35px' : '30px',
       padding: isDesktop
         ? '0'
@@ -193,7 +194,7 @@ const Header = () => {
               scrollTo(item.id);
             }}
             onMouseEnter={(e) =>
-              (e.target.style.color = '#d4af37')
+              (e.target.style.color = 'var(--accent)')
             }
             onMouseLeave={(e) =>
               (e.target.style.color = '#ffffff')

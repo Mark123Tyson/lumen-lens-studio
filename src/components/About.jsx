@@ -1,3 +1,4 @@
+import siteConfig from '../site.config';
 import React, { useState, useEffect } from 'react';
 import founderImg from '../assets/studio.jpg';
 import mainImg from '../assets/hero.jpg';
@@ -17,7 +18,7 @@ const AboutPage = () => {
   const styles = {
     section: {
       position: 'relative',
-      backgroundColor: '#050811',
+      backgroundColor: 'var(--bg)',
       color: 'white',
       paddingTop: isSmall ? '100px' : '80px', 
       paddingBottom: isSmall ? '60px' : '80px',
@@ -41,7 +42,7 @@ const AboutPage = () => {
     overlay: {
       position: "absolute",
       top: 0, left: 0, width: "100%", height: "100%",
-      background: "linear-gradient(to bottom, #050811 0%, transparent 20%, transparent 80%, #050811 100%)",
+      background: "linear-gradient(to bottom, var(--bg) 0%, transparent 20%, transparent 80%, var(--bg) 100%)",
       zIndex: 1
     },
     contentCard: {
@@ -76,8 +77,8 @@ const AboutPage = () => {
       height: isSmall ? '270px' : isMedium ? '320px' : '450px',
       borderRadius: '24px',
       padding: '10px',
-      background: 'linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(10,14,18,0.9) 100%)',
-      border: '1px solid rgba(212, 175, 55, 0.3)',
+      background: 'linear-gradient(135deg, rgba(var(--accent-rgb), 0.2) 0%, rgba(10,14,18,0.9) 100%)',
+      border: '1px solid rgba(var(--accent-rgb), 0.3)',
       boxShadow: '0 30px 60px rgba(0,0,0,0.9)',
       transform: (isSmall || isMedium) ? 'none' : 'rotateY(-8deg) rotateX(4deg)',
     },
@@ -95,7 +96,7 @@ const AboutPage = () => {
     },
     founderTag: {
       fontFamily: "'Syncopate', sans-serif",
-      color: "#d4af37", 
+      color: "var(--accent)", 
       letterSpacing: '6px', 
       fontSize: '11px', 
       fontWeight: '700', 
@@ -117,7 +118,7 @@ const AboutPage = () => {
         fontFamily: "'Inter', sans-serif",
         marginBottom: '20px', 
         fontWeight: '600', 
-        color: '#d4af37', 
+        color: 'var(--accent)', 
         fontSize: isSmall ? '16px' : '19px', 
         letterSpacing: '0.5px'
     },
@@ -130,7 +131,7 @@ const AboutPage = () => {
     },
     signatureSection: {
         marginTop: '35px', 
-        borderTop: '1px solid rgba(212,175,55,0.2)', 
+        borderTop: '1px solid rgba(var(--accent-rgb), 0.2)', 
         paddingTop: '20px',
         display: 'inline-block',
         textAlign: (isSmall || isMedium) ? 'center' : 'left'
@@ -164,30 +165,29 @@ const AboutPage = () => {
           <div style={styles.imgFrame}>
             <img src={founderImg} alt="Inside the studio" style={styles.img} />
             {/* Corner Accents */}
-            <div style={{position:'absolute', top:'-4px', left:'-4px', width:'20px', height:'20px', borderTop:'3px solid #d4af37', borderLeft:'3px solid #d4af37', borderRadius: '4px 0 0 0'}}></div>
-            <div style={{position:'absolute', top:'-4px', right:'-4px', width:'20px', height:'20px', borderTop:'3px solid #d4af37', borderRight:'3px solid #d4af37', borderRadius: '0 4px 0 0'}}></div>
-            <div style={{position:'absolute', bottom:'-4px', left:'-4px', width:'20px', height:'20px', borderBottom:'3px solid #d4af37', borderLeft:'3px solid #d4af37', borderRadius: '0 0 0 4px'}}></div>
-            <div style={{position:'absolute', bottom:'-4px', right:'-4px', width:'20px', height:'20px', borderBottom:'3px solid #d4af37', borderRight:'3px solid #d4af37', borderRadius: '0 0 4px 0'}}></div>
+            <div style={{position:'absolute', top:'-4px', left:'-4px', width:'20px', height:'20px', borderTop:'3px solid var(--accent)', borderLeft:'3px solid var(--accent)', borderRadius: '4px 0 0 0'}}></div>
+            <div style={{position:'absolute', top:'-4px', right:'-4px', width:'20px', height:'20px', borderTop:'3px solid var(--accent)', borderRight:'3px solid var(--accent)', borderRadius: '0 4px 0 0'}}></div>
+            <div style={{position:'absolute', bottom:'-4px', left:'-4px', width:'20px', height:'20px', borderBottom:'3px solid var(--accent)', borderLeft:'3px solid var(--accent)', borderRadius: '0 0 0 4px'}}></div>
+            <div style={{position:'absolute', bottom:'-4px', right:'-4px', width:'20px', height:'20px', borderBottom:'3px solid var(--accent)', borderRight:'3px solid var(--accent)', borderRadius: '0 0 4px 0'}}></div>
           </div>
         </div>
 
         <div style={styles.textSide}>
-          <span style={styles.founderTag}>The Studio</span>
+          <span style={styles.founderTag}>{siteConfig.about.tag}</span>
           <h2 style={styles.heading}>
-            Shaping <span style={{color: '#d4af37'}}>Light</span><br/>
-            Into Stories
+            {siteConfig.about.headingStart} <span style={{color: 'var(--accent)'}}>{siteConfig.about.headingAccent}</span><br/>
+            {siteConfig.about.headingEnd}
           </h2>
           
           <div style={styles.bodyText}>
-            <p style={styles.introText}>Curious • Patient • Detail-Driven</p>
-            <p style={{marginBottom: '15px'}}>
-              <strong>Lumen &amp; Lens</strong> is a small creative studio for portraits, events and short films. Every project starts with listening, then with light.
-            </p>
-            <p style={{opacity: 0.8}}>We keep you involved from the first idea to the final frame, so the pictures feel like yours.</p>
+            <p style={styles.introText}>{siteConfig.about.values}</p>
+            {siteConfig.about.paragraphs.map((t, i) => (
+              <p key={i} style={i === 0 ? {marginBottom: '15px'} : {opacity: 0.8}}>{t}</p>
+            ))}
             
             <div style={styles.signatureSection}>
-               <span style={styles.signature}>L&amp;L</span>
-               <p style={styles.role}>The Studio Team</p>
+               <span style={styles.signature}>{siteConfig.about.signature}</span>
+               <p style={styles.role}>{siteConfig.about.signatureRole}</p>
             </div>
           </div>
         </div>

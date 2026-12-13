@@ -1,19 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import portrait from '../assets/portraits.jpg';
-import horse from '../assets/videography.jpg';
-import product from '../assets/post-production.jpg';
-import eventsImg from '../assets/events.jpg';
-import documentaryImg from '../assets/documentary.jpg';
-import abstractImg from '../assets/abstract.jpg';
+import siteConfig from '../site.config';
 
-const products = [
-  { title: 'Portraits', img: portrait, desc: 'Professional portraits that capture personality, emotion, and style with precision.' },
-  { title: 'Events', img: eventsImg, desc: 'Documenting weddings, corporate events, and social gatherings with a cinematic lens.' },
-  { title: 'Documentary', img: documentaryImg, desc: 'Cinematic storytelling designed to showcase real-life events and powerful narratives.' },
-  { title: 'Abstract', img: abstractImg, desc: 'Creative and artistic compositions for modern and abstract visuals and branding.' },
-  { title: 'Videography', img: horse, desc: 'Cinematic storytelling, commercials, documentaries, and high-end event coverage.' },
-  { title: 'Post-Production', img: product, desc: 'Expert editing, color grading, sound design, and visual enhancement for all media.' }
-];
+const products = siteConfig.services.map((sv) => ({ ...sv, img: require(`../assets/${sv.image}`) }));
 
 const ProductsSection = () => {
   const [hovered, setHovered] = useState(null);
@@ -37,10 +25,10 @@ const ProductsSection = () => {
           ? '110px 30px 70px 30px' 
           : '130px 40px 100px 40px',
       scrollMarginTop: isMobile ? '70px' : '90px',
-      backgroundColor: '#050811',
+      backgroundColor: 'var(--bg)',
       backgroundImage: `
         radial-gradient(circle, rgba(200, 200, 200, 0.4) 0.5px, transparent 0.5px),
-        radial-gradient(circle, rgba(212, 175, 55, 0.2) 0.5px, transparent 0.5px)
+        radial-gradient(circle, rgba(var(--accent-rgb), 0.2) 0.5px, transparent 0.5px)
       `,
       backgroundSize: '40px 40px, 60px 60px',
       color: 'white',
@@ -78,7 +66,7 @@ const ProductsSection = () => {
     line: { 
       width: '60px', 
       height: '3px', 
-      backgroundColor: '#d4af37', 
+      backgroundColor: 'var(--accent)', 
       margin: '0 auto 40px auto' 
     },
     cardsContainer: {
@@ -93,7 +81,7 @@ const ProductsSection = () => {
       height: '460px', 
       borderRadius: '20px',
       overflow: 'hidden',
-      backgroundColor: '#0a0e1a', 
+      backgroundColor: 'var(--surface)', 
       border: '1px solid rgba(255,255,255,0.1)',
       cursor: 'pointer',
       transition: 'all 0.5s ease',
@@ -133,7 +121,7 @@ const ProductsSection = () => {
       width: '68%', 
       paddingBottom: '68%', 
       borderRadius: '50%',
-      border: '2px solid #d4af37',
+      border: '2px solid var(--accent)',
       zIndex: 3,
       pointerEvents: 'none',
       transition: 'all 0.5s ease'
@@ -143,7 +131,7 @@ const ProductsSection = () => {
       fontFamily: "'Syncopate', sans-serif", 
       fontSize: '20px', 
       fontWeight: '700',
-      color: '#d4af37',
+      color: 'var(--accent)',
       textTransform: 'uppercase',
       letterSpacing: '3.5px',
       marginBottom: '12px',
@@ -175,7 +163,7 @@ const ProductsSection = () => {
             key={idx}
             style={{
               ...styles.card,
-              borderColor: hovered === idx ? '#d4af37' : 'rgba(255,255,255,0.12)',
+              borderColor: hovered === idx ? 'var(--accent)' : 'rgba(255,255,255,0.12)',
               transform: hovered === idx ? 'translateY(-8px)' : 'none',
               boxShadow: hovered === idx ? '0 15px 40px rgba(0,0,0,0.8)' : 'none'
             }}
@@ -194,7 +182,7 @@ const ProductsSection = () => {
 
             <div style={{
               ...styles.innerRing,
-              borderColor: hovered === idx ? '#d4af37' : 'rgba(212, 175, 55, 0.4)',
+              borderColor: hovered === idx ? 'var(--accent)' : 'rgba(var(--accent-rgb), 0.4)',
               transform: hovered === idx ? 'translate(-50%, -50%) scale(1.04)' : 'translate(-50%, -50%) scale(1)',
             }}></div>
 

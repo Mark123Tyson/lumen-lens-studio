@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from "react";
 import mainImg from '../assets/hero.jpg';
-import portrait from '../assets/portraits.jpg';
-import horse from '../assets/videography.jpg';
-import product from '../assets/post-production.jpg';
-import eventsImg from '../assets/events.jpg';
-import documentaryImg from '../assets/documentary.jpg';
-import abstractImg from '../assets/abstract.jpg';
+import siteConfig from '../site.config';
 
 const HomeSection = () => {
   // FIX 1: Safe window access — prevents crash during pre-render/SSR/bot crawl
@@ -33,7 +28,7 @@ const HomeSection = () => {
     }
   };
 
-  const galleryItems = [portrait, horse, product, eventsImg, documentaryImg, abstractImg];
+  const galleryItems = siteConfig.services.map((sv) => require(`../assets/${sv.image}`));
 
   const styles = {
     section: {
@@ -43,7 +38,7 @@ const HomeSection = () => {
       alignItems: "center",
       justifyContent: "center",
       position: "relative",
-      backgroundColor: "#050811",
+      backgroundColor: "var(--bg)",
       overflow: "hidden",
       color: "#fff",
       paddingTop: isSmall ? "100px" : "0",
@@ -67,7 +62,7 @@ const HomeSection = () => {
       position: "absolute",
       top: 0, left: 0,
       width: "100%", height: "100%",
-      background: "linear-gradient(to bottom, rgba(5, 8, 17, 0.3) 0%, rgba(5, 8, 17, 0.95) 100%)",
+      background: "linear-gradient(to bottom, rgba(var(--bg-rgb), 0.3) 0%, rgba(var(--bg-rgb), 0.95) 100%)",
       zIndex: 1,
     },
     contentCard: {
@@ -102,7 +97,7 @@ const HomeSection = () => {
     },
     accent: {
       fontFamily: "'Syncopate', sans-serif",
-      color: "#d4af37",
+      color: "var(--accent)",
       display: "block",
       fontSize: isSmall ? "12px" : isMedium ? "16px" : "18px",
       letterSpacing: isSmall ? "8px" : "16px",
@@ -152,13 +147,13 @@ const HomeSection = () => {
       padding: isSmall ? "14px 28px" : "18px 50px",
       fontSize: isSmall ? "10px" : "12px",
       fontWeight: "700",
-      color: "#0a0e12",
-      backgroundColor: "#d4af37",
+      color: "var(--surface)",
+      backgroundColor: "var(--accent)",
       borderRadius: "8px",
       cursor: "pointer",
       letterSpacing: "4px",
       transition: "all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1)",
-      border: "2px solid #d4af37",
+      border: "2px solid var(--accent)",
     },
   };
 
@@ -185,13 +180,13 @@ const HomeSection = () => {
 
           .mini-img:hover {
             transform: translateY(-10px);
-            border-color: #d4af37 !important;
+            border-color: var(--accent) !important;
             opacity: 1 !important;
           }
 
           .cta-btn:hover {
             background-color: transparent !important;
-            color: #d4af37 !important;
+            color: var(--accent) !important;
             transform: scale(1.05);
           }
         `}
@@ -203,8 +198,8 @@ const HomeSection = () => {
 
         <div style={styles.contentCard}>
           <h1 style={styles.heading}>
-            LUMEN &amp; LENS
-            <span style={styles.accent}>STUDIO</span>
+            {siteConfig.brand.heroTitle}
+            <span style={styles.accent}>{siteConfig.brand.heroAccent}</span>
           </h1>
 
           <div className="film-strip-wrapper" style={styles.filmStripWrapper}>
@@ -222,9 +217,9 @@ const HomeSection = () => {
           </div>
 
           <p style={styles.subheading}>
-            Light • Story • Craft <br />
-            Photography &amp; Videography <br />
-            for people and ideas worth remembering
+            {siteConfig.brand.heroLines.map((line, i) => (
+              <React.Fragment key={i}>{line}{i < siteConfig.brand.heroLines.length - 1 && <br />}</React.Fragment>
+            ))}
           </p>
 
           <div
@@ -232,7 +227,7 @@ const HomeSection = () => {
             style={styles.ctaButton}
             onClick={scrollToServices}
           >
-            EXPLORE SHOWREEL
+            {siteConfig.brand.heroButton.toUpperCase()}
           </div>
         </div>
       </section>
