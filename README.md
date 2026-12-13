@@ -1,29 +1,32 @@
-# Lumen & Lens Studio — photography and videography website template
+# Lumen & Lens: creative studio website template
 
-A ready-made website for photographers, videographers and event studios, built by Mark Tyson.
+A ready-made website for creative studios (photography, video, graphic design, radio and podcasting, and classes), built by Mark Tyson.
 Live demo: https://lumen-lens-studio.vercel.app
 
-Lumen & Lens is a fictional studio. The demo images are generated placeholders and the reviews are marked as samples.
+Lumen & Lens is a fictional studio. All pictures, posters, shows and prices in the demo are placeholders.
 
 ## What's included
 
-- Home banner, services, gallery albums with a full-screen photo viewer (swipe on phones), packages and prices, about, sample reviews, FAQ and a contact form
-- WhatsApp booking button and "Book" buttons on every package
-- Four colour themes: `gold`, `ocean`, `rose`, `ember`
-- Works on phones, tablets and desktops
+A bright "creative hub" with four rooms, each one switchable on or off:
 
-## Set up a new studio in about 30 minutes
+- **01 Photo & Video**: what's included, ideal for, gallery albums with a full-screen viewer (swipe on phones)
+- **02 Graphic Design**: a poster wall of sample work
+- **03 Radio & Podcast**: live player card, weekly schedule, latest episodes and podcast-studio hire
+- **04 Classes**: course cards with start date, level, length, fee and an Enrol button
+- An on-air strip at the top (plays a live stream if you add its link), a "Not sure what you need?" form with topic chips, and WhatsApp enquiries
 
-1. **Settings** — open `src/site.config.js` and change the name, tagline, services, packages and prices, reviews, FAQ, email, location and social links. Pick a `theme`.
-2. **WhatsApp** — put the studio's number in `contact.whatsapp` in international format, digits only (for example `2567XXXXXXXX`). The floating button and package buttons then open a WhatsApp chat.
-3. **Photos**
-   - `src/assets/hero.jpg` — home banner
-   - `src/assets/<service>.jpg` — one image per service (file names are set in the settings)
-   - `src/assets/studio.jpg` — about section
-   - `src/assets/logo.png` — logo
-   - `public/gallery/<folder>/1.jpg, 2.jpg, …` — gallery albums; set each album's `folder` and `count` in the settings
-4. **Contact form** — create a free key at web3forms.com and add it to a `.env` file (or the hosting dashboard) as `VITE_WEB3FORMS_KEY=your-key`. Without a key the form runs as a demo.
-5. **Publish** — push to GitHub and import the repository on Vercel.
+## Set up a new studio
+
+1. **Settings**: open `src/site.config.js` and change the name, headline, rooms, prices, schedule, episodes, classes and contact details. Turn a room off with `enabled: false` (for a photo-only studio, a radio station or a training school).
+2. **WhatsApp**: put the number in `contact.whatsapp` in international format, digits only (for example `2567XXXXXXXX`). Every Book, Enrol and Chat button then opens a WhatsApp chat with a ready-made message.
+3. **Live radio**: put the stream link in `onAir.streamUrl` to make the play buttons play it.
+4. **Pictures**
+   - `public/gallery/<folder>/1.jpg, 2.jpg, …`: photo albums (set `folder` and `count` in the settings)
+   - `public/design/1.jpg …`: design work, in the same order as `works` in the settings
+   - `public/podcast/1.jpg …`: show and episode covers
+   - `src/assets/events.jpg`, `portraits.jpg`: home-page tiles
+5. **Contact form**: create a free key at web3forms.com and add `VITE_WEB3FORMS_KEY=your-key` to a `.env` file or the Vercel dashboard. Without it the form runs as a demo.
+6. **Publish**: push to GitHub; Vercel deploys it.
 
 ## Run it locally
 

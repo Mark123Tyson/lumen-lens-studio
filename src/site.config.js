@@ -1,111 +1,122 @@
 // ─────────────────────────────────────────────────────────────
-//  SITE SETTINGS — edit this one file to set up a new studio.
-//  Photos: replace the files in src/assets/ (hero, services, studio)
-//  and in public/gallery/<folder>/ (1.jpg, 2.jpg, …).
+//  SITE SETTINGS: edit this one file to set up a new studio.
+//  Each "room" (photo & video, design, radio & podcast, classes)
+//  can be switched off with `enabled: false`.
+//  Pictures: src/assets/ (hero and room images) and public/ folders
+//  (gallery/, design/, podcast/). See README.md.
 // ─────────────────────────────────────────────────────────────
 
 const siteConfig = {
-  // Pick one of the themes below: 'gold', 'ocean', 'rose' or 'ember'
-  theme: 'gold',
-
   brand: {
-    name: 'Lumen & Lens',          // shown in the header logo alt text, footer and page title
-    heroTitle: 'LUMEN & LENS',     // big words on the home banner
-    heroAccent: 'STUDIO',          // smaller coloured line under it
-    heroLines: [
-      'Light • Story • Craft',
-      'Photography & Videography',
-      'for people and ideas worth remembering',
-    ],
-    heroButton: 'Explore our work',
+    name: 'Lumen & Lens',
+    short: 'L&L',
+    tagline: 'Creative studio · Kampala',
+    heroTitle: ['Make it seen.', 'Make it heard.'],
+    heroText: 'Photography, video, design, radio and podcasting under one roof, plus classes that teach you to do it yourself.',
     footerCredit: 'A design project by Mark Tyson',
   },
 
-  about: {
-    tag: 'The Studio',
-    headingStart: 'Shaping',
-    headingAccent: 'Light',
-    headingEnd: 'Into Stories',
-    values: 'Curious • Patient • Detail-Driven',
-    paragraphs: [
-      'Lumen & Lens is a small creative studio for portraits, events and short films. Every project starts with listening, then with light.',
-      'We keep you involved from the first idea to the final frame, so the pictures feel like yours.',
-    ],
-    signature: 'L&L',
-    signatureRole: 'The Studio Team',
+  // The strip at the very top. Put a live stream link in streamUrl to make the play button play it.
+  onAir: {
+    enabled: true,
+    nowPlaying: 'Creative Mornings with the studio team',
+    upNext: 'The Edit Room · 11:00',
+    streamUrl: '',
+    nextClass: 'Photography Basics starts 12 January',
   },
 
-  // Services cards. `image` is a file name in src/assets/
-  services: [
-    { title: 'Portraits', image: 'portraits.jpg', desc: 'Portraits that capture personality, emotion and style.' },
-    { title: 'Events', image: 'events.jpg', desc: 'Weddings, introductions, graduations and corporate events, covered with a cinematic eye.' },
-    { title: 'Documentary', image: 'documentary.jpg', desc: 'Real stories told with care, for organisations and families.' },
-    { title: 'Abstract', image: 'abstract.jpg', desc: 'Creative, artistic visuals for brands and campaigns.' },
-    { title: 'Videography', image: 'videography.jpg', desc: 'Short films, adverts and highlight reels.' },
-    { title: 'Post-Production', image: 'post-production.jpg', desc: 'Editing, colour grading and sound to finish your footage.' },
-  ],
+  rooms: {
+    photoVideo: {
+      enabled: true,
+      number: '01',
+      title: 'Photo & Video',
+      color: '#ff5a36',
+      image: 'events.jpg',
+      intro: 'Portraits, events, campaigns and short films, planned with you and finished with care.',
+      included: ['Shoot planning and shot list', 'Photographer or film crew', 'Editing and colour grading', 'Online gallery or video files', 'Delivery in 5 to 14 days'],
+      idealFor: ['Weddings and introductions', 'Graduations and parties', 'Company profiles', 'Product launches', 'Music videos'],
+      button: 'Book a shoot',
+      // public/gallery/<folder>/1.jpg, 2.jpg …
+      gallery: [
+        { name: 'Portraits', folder: 'portraits', count: 6 },
+        { name: 'Events', folder: 'events', count: 6 },
+        { name: 'Documentary', folder: 'documentary', count: 6 },
+        { name: 'Videography', folder: 'videography', count: 6 },
+      ],
+    },
 
-  // Gallery albums. Photos live in public/gallery/<folder>/1.jpg, 2.jpg, …
-  gallery: [
-    { name: 'Portraits', folder: 'portraits', count: 6 },
-    { name: 'Events', folder: 'events', count: 6 },
-    { name: 'Documentary', folder: 'documentary', count: 6 },
-    { name: 'Abstract', folder: 'abstract', count: 6 },
-    { name: 'Videography', folder: 'videography', count: 6 },
-    { name: 'Post-Production', folder: 'post-production', count: 6 },
-  ],
+    design: {
+      enabled: true,
+      number: '02',
+      title: 'Graphic Design',
+      color: '#6b4ef6',
+      intro: 'Logos, posters, flyers and full brand kits that look right on a phone screen and on a billboard.',
+      included: ['A short brief call', 'Two first ideas to choose from', 'Two rounds of changes', 'Print and social media files', 'Your own copy of every file'],
+      idealFor: ['New businesses', 'Events and concerts', 'Churches and schools', 'Social media pages', 'Product packaging'],
+      button: 'Start a design',
+      // public/design/1.jpg … with a caption for each
+      works: ['Sound System poster', 'Open Day flyer', 'New Wave album art', 'Live Session poster', 'Brand kit', 'Fresh Print flyer', 'City Nights poster', 'Market Week banner'],
+    },
 
-  // Packages and prices. Set `featured: true` on the one to highlight.
-  packages: {
-    currency: 'UGX',
-    note: 'Prices are examples. Every booking is confirmed after a short chat about your day.',
-    items: [
-      { name: 'Essential', price: '350,000', unit: 'per session', features: ['1-hour shoot', '1 location', '15 edited photos', 'Online gallery'] },
-      { name: 'Signature', price: '900,000', unit: 'per event', featured: true, features: ['Up to 5 hours', '2 locations', '80 edited photos', '1-minute highlight video', 'Online gallery'] },
-      { name: 'Premium', price: '2,000,000', unit: 'per event', features: ['Full day', 'Photo and video team', '200+ edited photos', '5-minute film', 'Printed album'] },
-    ],
-  },
+    radio: {
+      enabled: true,
+      number: '03',
+      title: 'Radio & Podcast',
+      color: '#e11d48',
+      intro: 'Our online station and podcast studio. Listen to our shows, or book the studio and leave with your episode recorded.',
+      button: 'Book the studio',
+      // Weekly schedule
+      schedule: [
+        { time: '07:00', show: 'Creative Mornings', host: 'Studio team', days: 'Mon–Fri' },
+        { time: '11:00', show: 'The Edit Room', host: 'Guest editors', days: 'Mon, Wed' },
+        { time: '15:00', show: 'Studio Talks', host: 'Local creators', days: 'Tue, Thu' },
+        { time: '20:00', show: 'Kampala Nights', host: 'Music mix', days: 'Fri, Sat' },
+      ],
+      // Latest episodes: cover = public/podcast/<n>.jpg; link can point to Spotify, YouTube or Apple Podcasts
+      episodes: [
+        { title: 'Starting a creative business with one camera', show: 'Studio Talks', length: '38 min', cover: 3, link: '' },
+        { title: 'Colour grading on a phone', show: 'The Edit Room', length: '24 min', cover: 2, link: '' },
+        { title: 'Why every brand needs a sound', show: 'Creative Mornings', length: '31 min', cover: 1, link: '' },
+      ],
+      studio: {
+        price: '80,000',
+        unit: 'per hour',
+        minimum: '2-hour minimum',
+        included: ['Up to 4 microphones and guests', 'A sound engineer for the session', 'Two cameras for video podcasts', 'Your audio and video files the same day'],
+      },
+    },
 
-  // Sample content: `sample: true` shows a "Sample" label so nothing is mistaken for a real review.
-  testimonials: {
-    sample: true,
-    items: [
-      { quote: 'They made everyone feel relaxed, and the photos came back within a week.', name: 'Sample client', role: 'Wedding, Kampala' },
-      { quote: 'Our launch video looked better than we imagined. Clear plan, no surprises.', name: 'Sample client', role: 'Product launch' },
-      { quote: 'Patient with our children and quick with the edits. We will book again.', name: 'Sample client', role: 'Family portraits' },
-    ],
-  },
-
-  faqs: [
-    { q: 'How soon do we get our photos?', a: 'Portrait sessions in about 5 working days; events in about 2 weeks.' },
-    { q: 'Do you travel outside Kampala?', a: 'Yes. Travel and accommodation are added to the package price.' },
-    { q: 'How do we book?', a: 'Send a WhatsApp message or the contact form with your date. A deposit secures the date.' },
-    { q: 'Can we get the raw files?', a: 'Edited photos are included in every package. Raw files can be added on request.' },
-  ],
-
-  contact: {
-    heading: ['Your', 'Vision', 'Realized'],
-    intro: "Tell us about your idea, your day or your story. We'd love to help you capture it.",
-    email: 'hello@example.com',
-    location: 'Kampala, Uganda',
-    // WhatsApp number in international format, digits only, e.g. '2567XXXXXXXX'. Leave empty to hide the button.
-    whatsapp: '',
-    whatsappMessage: 'Hello! I would like to book a shoot.',
-    socials: {
-      instagram: 'https://instagram.com',
-      facebook: 'https://facebook.com',
-      tiktok: 'https://tiktok.com',
-      youtube: 'https://youtube.com',
+    classes: {
+      enabled: true,
+      number: '04',
+      title: 'Classes',
+      color: '#0ea5a4',
+      intro: 'Small, hands-on classes on weekends and evenings. Bring a phone or a camera; we supply the rest.',
+      button: 'Enrol',
+      courses: [
+        { name: 'Photography Basics', level: 'Beginner', length: '4 Saturdays', starts: '12 January', fee: '250,000' },
+        { name: 'Mobile Video & Editing', level: 'Beginner', length: '3 weeks, evenings', starts: '19 January', fee: '200,000' },
+        { name: 'Design with Canva & Photoshop', level: 'Beginner to intermediate', length: '4 weeks, evenings', starts: '26 January', fee: '300,000' },
+        { name: 'Start Your Podcast', level: 'Beginner', length: '2 Saturdays', starts: '2 February', fee: '180,000' },
+      ],
     },
   },
-};
 
-// Colour themes. Each one sets the accent colour and the dark background tones.
-export const themes = {
-  gold:  { accent: '#d4af37', accentRgb: '212, 175, 55',  bg: '#050811', bgRgb: '5, 8, 17',   surface: '#0a0e1a', surfaceRgb: '13, 17, 29' },
-  ocean: { accent: '#3cc8b4', accentRgb: '60, 200, 180',  bg: '#04100f', bgRgb: '4, 16, 15',  surface: '#0a1a1a', surfaceRgb: '10, 26, 26' },
-  rose:  { accent: '#e39aa8', accentRgb: '227, 154, 168', bg: '#100810', bgRgb: '16, 8, 16',  surface: '#1a0f19', surfaceRgb: '26, 15, 25' },
-  ember: { accent: '#ff7a45', accentRgb: '255, 122, 69',  bg: '#0d0806', bgRgb: '13, 8, 6',   surface: '#1a110c', surfaceRgb: '26, 17, 12' },
+  currency: 'UGX',
+
+  contact: {
+    email: 'hello@example.com',
+    location: 'Kampala, Uganda',
+    hours: 'Mon–Sat, 8:00–19:00',
+    // WhatsApp number in international format, digits only, e.g. '2567XXXXXXXX'. Empty = buttons go to the form.
+    whatsapp: '',
+    socials: {
+      instagram: 'https://instagram.com',
+      tiktok: 'https://tiktok.com',
+      youtube: 'https://youtube.com',
+      facebook: 'https://facebook.com',
+    },
+  },
 };
 
 export default siteConfig;

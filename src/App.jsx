@@ -1,63 +1,29 @@
 import React from 'react';
+import OnAirBar from './components/OnAirBar';
 import Header from './components/Header';
-import HomeSection from './components/HomeSection';
-import ProductsSection from './components/ProductsSection';
-import Gallery from './components/Gallery';
-import About from './components/About';
-import ContactPage from './components/pages/ContactPage';
+import Hero from './components/Hero';
+import RoomPhoto from './components/RoomPhoto';
+import RoomDesign from './components/RoomDesign';
+import RoomRadio from './components/RoomRadio';
+import RoomClasses from './components/RoomClasses';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Packages from './components/Packages';
-import Testimonials from './components/Testimonials';
-import WhatsAppButton from './components/WhatsAppButton';
-import './template.css';
+import './styles.css';
 
-const App = () => {
+export default function App() {
   return (
-    <div
-      style={{
-        margin: 0,
-        backgroundColor: 'var(--bg)',
-        minHeight: '100vh',
-        width: '100%',
-        overflowX: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
+    <>
+      <OnAirBar />
       <Header />
-
-      <section id="home">
-        <HomeSection />
-      </section>
-
-      <section id="services">
-        <ProductsSection />
-      </section>
-
-      <section id="gallery">
-        <Gallery />
-      </section>
-
-      <section id="packages">
-        <Packages />
-      </section>
-
-      <section id="about">
-        <About />
-      </section>
-
-      <section id="reviews">
-        <Testimonials />
-      </section>
-
-      <section id="contact">
-        <ContactPage />
-      </section>
-
+      <main>
+        <Hero />
+        <RoomPhoto />
+        <RoomDesign />
+        <RoomRadio />
+        <RoomClasses />
+        <Contact />
+      </main>
       <Footer />
-      <WhatsAppButton />
-    </div>
+    </>
   );
-};
-
-export default App;
+}
